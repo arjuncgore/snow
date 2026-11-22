@@ -131,7 +131,7 @@ logo-s                  = [
 ]
 
 logo-d                  = [
-{ type = "exec", exec = "equibop" },
+{ type = "exec", exec = "vesktop" },
 { type = "show-workspace", name = "7",  output.name = "right" }
 ]
 

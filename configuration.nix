@@ -121,7 +121,7 @@
 
         ## Applications
         discordo
-        equibop
+        vesktop
         spotify
         google-chrome
         vscode
