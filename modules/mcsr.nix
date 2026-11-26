@@ -2,6 +2,7 @@
 
 let
     mcsrPkgs = inputs.mcsr-nixos.packages.x86_64-linux;
+    glfw3-minecraft = pkgs.glfw3-minecraft;
 
     waywall = pkgs.waywall.overrideAttrs {
         version = "unstable";
@@ -39,11 +40,20 @@ in
         inputs.mcsr-nixos-jude.nixosModules.tmpfs-symlink
     ];
 
+    nixpkgs.overlays = [
+        (final: prev: {
+            glfw3-minecraft = final.callPackage ./glfw.nix { };
+        })
+    ];
+
+    environment.etc."mcsr/libglfw.so".source = "${glfw3-minecraft}/lib/libglfw.so";
+
     #### System Packages
     environment.systemPackages = [
         (pkgs.prismlauncher.override {
             jdks = [ mcsrPkgs.graalvm-21 ];
             additionalLibs = [ 
+                glfw3-minecraft
                 pkgs.libXtst
                 pkgs.libXext
                 pkgs.libX11
