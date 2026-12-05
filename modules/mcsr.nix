@@ -1,4 +1,4 @@
-{ config, pkgs, pkgs-steamrun, inputs, ... }:
+{ config, pkgs, pkgs-unstable, inputs, ... }:
 
 let
     mcsrPkgs = inputs.mcsr-nixos.packages.x86_64-linux;
@@ -77,7 +77,7 @@ in
         mcsrPkgs.paceman-tracker
         mcsrPkgs.obs-cli
 
-        pkgs-steamrun.steam-run
+        pkgs-unstable.steam-run
     ];
 
     #### TMPFS

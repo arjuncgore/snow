@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, pkgs-unstable, ... }:
 
 {
     imports =
@@ -121,7 +121,8 @@
 
         ## Applications
         discordo
-        vesktop
+        # (vesktop.override { withSystemVencord = false; } )
+        (pkgs-unstable.vesktop.override { withSystemVencord = false; })
         spotify
         google-chrome
         vscode
@@ -131,7 +132,6 @@
         mpv
         chatterino7
         kdePackages.kdenlive
-        (wrapOBS { plugins = with obs-studio-plugins; [ obs-pipewire-audio-capture ]; })
 
         ## School Specific
         zoom-us
@@ -213,6 +213,15 @@
         enable32Bit = true;
     };
 
+    ## OBS
+    programs.obs-studio = {
+        enable = true;
+        enableVirtualCamera = true;
+        plugins = with pkgs.obs-studio-plugins; [
+            obs-pipewire-audio-capture
+        ];
+    };
+
     ## Fonts
     fonts.packages = with pkgs; [ nerd-fonts.meslo-lg ];
 
@@ -259,12 +268,26 @@
         enable = true;
         binfmt = true;
     };
+    hardware.xpadneo.enable = true;
 
 
     #### Bluetooth
     hardware.bluetooth = {
         enable = true;
         powerOnBoot = true;
+        settings = {
+            General = {
+                Privacy = "device";
+                JustWorksRepairing = "always";
+                Class = "0x000100";
+                FastConnectable = true;
+            };
+        };
+        input = {
+            General = {
+                ClassicBondedOnly = false;
+            };
+        };
     };
     services.blueman.enable = true;
 

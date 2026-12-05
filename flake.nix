@@ -39,7 +39,7 @@
             flake = false;
         };
 
-        nixpkgs-steamrun.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+        nixpkgs-unstable.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
     };
 
@@ -48,7 +48,7 @@
             system = "x86_64-linux";
             specialArgs = {
                 inherit inputs;
-                pkgs-steamrun = import inputs.nixpkgs-steamrun {
+                pkgs-unstable = import inputs.nixpkgs-unstable {
                     system = "x86_64-linux";
                     config.allowUnfree = true;
                 };
