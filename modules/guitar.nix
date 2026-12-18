@@ -13,7 +13,6 @@ in {
     services.pipewire = {
         enable = true;
         alsa.enable = true;
-        jack.enable = true;
         pulse.enable = true;
 
         extraConfig.pipewire."91-guitar-mic-mix" = {
@@ -44,5 +43,6 @@ in {
     environment.systemPackages = [
         guitarix-pw
         pkgs.qpwgraph
+        pkgs.pipewire.jack
     ];
 }
