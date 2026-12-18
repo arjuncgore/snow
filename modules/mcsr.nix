@@ -76,6 +76,7 @@ in
         mcsrPkgs.ninjabrain-bot
         mcsrPkgs.paceman-tracker
         mcsrPkgs.obs-cli
+        mcsrPkgs.modcheck
 
         pkgs-unstable.steam-run
     ];
