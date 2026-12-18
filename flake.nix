@@ -35,7 +35,8 @@
         };
 
         waywall = {
-            url = "github:tesselslate/waywall";
+            # url = "github:tesselslate/waywall";
+            url = "git+https://codeberg.org/me-nx/waywall";
             flake = false;
         };
 
